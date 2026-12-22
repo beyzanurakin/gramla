@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>Gram Altın Hesaplama</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="title">
+      <h1 id="title">Gram altın hesaplama</h1>
+      <p class="intro">Güncel fiyatla tutarı hesaplayın.</p>
+      <form id="calculator" novalidate>
+        <label for="grams">Gram miktarı</label>
+        <input id="grams" name="grams" type="text" inputmode="decimal" autocomplete="off" placeholder="Örn. 1,5" aria-describedby="status">
+        <div class="actions">
+          <button class="buy" type="button" data-side="alis">Alış</button>
+          <button class="sell" type="button" data-side="satis">Satış</button>
+        </div>
+      </form>
+      <section id="result" class="result" aria-live="polite" hidden>
+        <p class="result-label">Hesaplanan toplam</p>
+        <p id="total" class="total"></p>
+        <dl class="details">
+          <div><dt>Gram altın fiyatı</dt><dd id="price"></dd></div>
+          <div><dt>Fiyat tarihi</dt><dd id="date"></dd></div>
+          <div><dt>Kaynak</dt><dd id="source"></dd></div>
+        </dl>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <footer>Kaynak: <a href="https://gramhane.com/" target="_blank" rel="noopener noreferrer">Gramhane</a></footer>
+  </main>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
