@@ -57,19 +57,31 @@
   }
 
   async function fetchSourcePrice(source) {
-    const response = await fetch(source.url, { method: 'GET', mode: 'cors' });
-    if (!response.ok) throw new Error(`${source.name}: HTTP ${response.status}`);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10_000);
 
-    const raw = source.read(await response.json());
-    if (
-      typeof raw.buy !== 'number' || !Number.isFinite(raw.buy) || raw.buy <= 0 ||
-      typeof raw.sell !== 'number' || !Number.isFinite(raw.sell) || raw.sell <= 0 ||
-      typeof raw.date !== 'string' || !raw.date.trim()
-    ) {
-      throw new Error(`${source.name}: yanıt şeması veya fiyat/tarih değerleri geçersiz.`);
+    try {
+      const response = await fetch(source.url, {
+        method: 'GET',
+        mode: 'cors',
+        cache: 'no-store',
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error(`${source.name}: HTTP ${response.status}`);
+
+      const raw = source.read(await response.json());
+      if (
+        typeof raw.buy !== 'number' || !Number.isFinite(raw.buy) || raw.buy <= 0 ||
+        typeof raw.sell !== 'number' || !Number.isFinite(raw.sell) || raw.sell <= 0 ||
+        typeof raw.date !== 'string' || !raw.date.trim()
+      ) {
+        throw new Error(`${source.name}: yanıt şeması veya fiyat/tarih değerleri geçersiz.`);
+      }
+
+      return { ...raw, source: source.name };
+    } finally {
+      clearTimeout(timeoutId);
     }
-
-    return { ...raw, source: source.name };
   }
 
   async function fetchCurrentPrice() {
